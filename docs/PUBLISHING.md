@@ -87,7 +87,7 @@ npm run build
 # Deploy the contents of dist to your static host.
 ```
 
-For Vercel, import this Git repository, keep the project root at the repository root, use build command `npm run build`, output directory `dist`, framework `Other`, and Node 22. The root `vercel.json` configures those settings and conservative revalidation headers. The build writes the site to root `dist`, matching Vercel's default output directory even if the dashboard has an existing `dist` override. No database, environment variables or secrets are needed for the gallery. No Vercel project is created automatically; pick your team/domain and approve deployment in the provider before announcing a live site.
+For Vercel, use build command `npm run build`, output directory `dist`, framework `Other`, and Node 22. Prefer the repository root as the project root; the root `vercel.json` configures those settings and conservative revalidation headers. The build writes the site to root `dist` and mirrors it to `website/dist` for existing Vercel projects whose Root Directory is set to `website`. No database, environment variables or secrets are needed for the gallery. No Vercel project is created automatically; pick your team/domain and approve deployment in the provider before announcing a live site.
 
 ## 6. Release announcement
 

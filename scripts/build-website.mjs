@@ -35,4 +35,7 @@ for (const [id, file] of [
 }
 const template = await readFile('website/documentation.html', 'utf8');
 await writeFile(`${destination}/documentation.html`, template.replace('<!-- GENERATED_DOCUMENTATION -->', documentation));
-console.log('Built static gallery, complete documentation and 2,146 directly downloadable SVG paths in dist.');
+// Keep a mirror for existing Vercel projects whose Root Directory is set to `website`.
+await rm('website/dist', { recursive: true, force: true });
+await cp(destination, 'website/dist', { recursive: true });
+console.log('Built static gallery, complete documentation and 2,146 directly downloadable SVG paths in dist and website/dist.');
